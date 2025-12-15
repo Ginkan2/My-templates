@@ -1,0 +1,58 @@
+#include <bits/stdc++.h>
+using namespace std;
+const long long MOD = 998244353;
+const int MAXN = 200005;
+
+long long fact[MAXN], inv_fact[MAXN];
+
+// 繰り返し二乗法
+long long modpow(long long a, long long n, long long mod = MOD) {
+    long long res = 1;
+    a %= mod;
+    while (n > 0) {
+        if (n & 1) res = res * a % mod;
+        a = a * a % mod;
+        n >>= 1;
+    }
+    return res;
+}
+
+// モジュラ逆元
+long long modinv(long long a, long long mod = MOD) {
+    return modpow(a, mod - 2, mod);
+}
+
+// 階乗と逆元の前計算
+void init_fact() {
+    fact[0] = 1;
+    for (int i = 1; i < MAXN; i++) {
+        fact[i] = fact[i - 1] * i % MOD;
+    }
+    inv_fact[MAXN - 1] = modinv(fact[MAXN - 1]);
+    for (int i = MAXN - 2; i >= 0; i--) {
+        inv_fact[i] = inv_fact[i + 1] * (i + 1) % MOD;
+    }
+}
+
+// 組み合わせ nCr
+long long C(int n, int r) {
+    if (r < 0 || r > n) return 0;
+    return fact[n] * inv_fact[r] % MOD * inv_fact[n - r] % MOD;
+}
+
+// 順列 nPr
+long long P(int n, int r) {
+    if (r < 0 || r > n) return 0;
+    return fact[n] * inv_fact[n - r] % MOD;
+}
+
+int main() {
+    init_fact();  // 最初に呼ぶ
+    
+    // 使用例
+    cout << C(5, 2) << endl;  // 10
+    cout << P(5, 2) << endl;  // 20
+    cout << fact[5] << endl;  // 120
+    
+    return 0;
+}
