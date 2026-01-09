@@ -4,27 +4,34 @@ AtCoderで使う事前のテンプレート
 ## ファイル一覧
 
 ### template.cpp
-C++用の汎用テンプレートコード
-- **マクロ定義**: rep, all, pb など頻出マクロ
-- **型定義**: ll, vi, vll など短縮型定義
-- **定数**: MOD, INF, 方向ベクトルなど
-- **入出力高速化**: cin/coutの高速化設定
-- **デバッグ**: debug()マクロ（LOCAL定義時のみ有効）
-- **ユーティリティ**: chmax, chmin, gcd, lcm
-- **数学関数**: modpow, modinv
-- **データ構造**: UnionFind, SegmentTree
-- **グラフ**: Edge構造体、Graph型定義
+C++用の汎用テンプレートコード（コピペ用）
 
-### template.py
-Python用の汎用テンプレートコード
-- **入力関数**: INT(), LIST(), GRID()など簡潔な入力
-- **定数**: MOD, INF
-- **ユーティリティ**: 約数列挙, 素因数分解, 素数判定
-- **数学関数**: modpow, modinv
-- **組み合わせ**: Combinationクラス（前計算でnCr高速化）
-- **データ構造**: UnionFind, SegmentTree
-- **グラフアルゴリズム**: ダイクストラ法, BFS
-- **グリッド探索**: grid_bfs
+各アルゴリズムやデータ構造が独立しているため、**必要な部分だけコピーして使用できます**。
+
+#### 収録内容
+
+**数学系**
+- 繰り返し二乗法（modpow）
+- モジュラ逆元（modinv）
+- GCD（最大公約数）
+- LCM（最小公倍数）
+- 組み合わせ計算（nCr, nPr）前計算版
+- 素数判定（is_prime）
+- 素因数分解（prime_factorize）
+- 約数列挙（divisors）
+- エラトステネスの篩（sieve）
+
+**データ構造**
+- Union-Find（素集合データ構造）
+- セグメント木（SegmentTree）
+- Fenwick Tree / BIT（Binary Indexed Tree）
+- 累積和（2次元）
+- ローリングハッシュ（RollingHash）
+
+**グラフアルゴリズム**
+- ダイクストラ法（dijkstra）
+- 幅優先探索（BFS）
+- トポロジカルソート（topological_sort）
 
 ### モジュラ逆元まわり
 モジュラ演算に特化したコード
@@ -35,23 +42,20 @@ Python用の汎用テンプレートコード
 
 ## 使い方
 
-### C++
-```bash
-# コンパイル
-g++ -std=c++17 -O2 -o solution template.cpp
+1. `template.cpp` から必要な関数やクラスをコピー
+2. 自分のコードにペースト
+3. そのまま使用
 
-# デバッグビルド（debug()が有効になる）
-g++ -std=c++17 -O2 -DLOCAL -o solution template.cpp
+各関数・クラスの上にコメントで使用例が記載されています。
+
+### コンパイル
+```bash
+g++ -std=c++17 -O2 -o solution solution.cpp
 ```
 
-### Python
-```bash
-# 実行
-python3 template.py
-```
-
-## Tips
-- AtCoderではC++17が使用可能
-- Pythonは3.8系が使用可能（PyPy3も利用可）
-- 必要な部分だけコピーして使用することを推奨
-- ローカルテスト時は`-DLOCAL`フラグでデバッグ出力を有効化
+## 注意事項
+- `template.cpp` の `MAXN` や `MOD` は必要に応じて変更してください
+- グローバル変数の `fact`, `inv_fact` は組み合わせ計算で使用します
+- 各アルゴリズムは独立しているため、依存関係に注意してコピーしてください
+  - 例: `modinv` は `modpow` に依存
+  - 例: `nCr`, `nPr` は `init_fact`, `modinv`, `modpow` に依存
