@@ -12,18 +12,20 @@
 //   ※ 階乗の表は必要な大きさまで自動で作られる（初期化の呼び出しも上限の指定も不要）
 //   ※ r < 0 や r > n のときは 0 を返す
 // 計算量: 表を作る部分は合計 O(n)、そのあと 1 回 O(1)
-// 注意: mod は素数にすること。n は mod 未満であること
+// 注意: mod は素数にすること。n は mod 未満であること（mod 以上を渡すと assert で止まる）
 //       combination.cpp（ACL なし版）とどちらか一方だけ使う
 // ============================================================
 vector<mint> fact_table = {1}, fact_inv_table = {1};
 
 // 階乗の表を n まで用意する（普段は自動で呼ばれる）
 void comb_reserve(long long n) {
+  long long mod = mint::mod();
+  assert(n < mod);   // n >= mod だと mod で割った余りが正しく求まらない
   long long old = fact_table.size();
   if(n < old){
     return;
   }
-  long long m = max(n + 1, old * 2);
+  long long m = min(mod, max(n + 1, old * 2));   // mod! 以降は 0 になるので mod-1 までで止める
   fact_table.resize(m);
   fact_inv_table.resize(m);
   for(long long i = old; i < m; i++){

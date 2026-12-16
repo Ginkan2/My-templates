@@ -10,7 +10,7 @@
 //   ※ 階乗の表は必要な大きさまで自動で作られる（初期化の呼び出しも上限の指定も不要）
 //   ※ r < 0 や r > n のときは 0 を返す
 // 計算量: 表を作る部分は合計 O(n)、そのあと 1 回 O(1)
-// 注意: MOD は素数にすること。n は MOD 未満であること
+// 注意: MOD は素数にすること。n は MOD 未満であること（MOD 以上を渡すと assert で止まる）
 //       ACL を使うなら combination_acl.cpp を使う（このファイルとどちらか一方）
 // ============================================================
 const long long MOD = 998244353;  // 1000000007 の問題ならここを変える
@@ -32,11 +32,12 @@ long long comb_pow(long long a, long long n) {
 
 // 階乗の表を n まで用意する（普段は自動で呼ばれる）
 void comb_reserve(long long n) {
+  assert(n < MOD);   // n >= MOD だと MOD で割った余りが正しく求まらない
   long long old = fact_table.size();
   if(n < old){
     return;
   }
-  long long m = max(n + 1, old * 2);
+  long long m = min(MOD, max(n + 1, old * 2));   // MOD! 以降は 0 になるので MOD-1 までで止める
   fact_table.resize(m);
   fact_inv_table.resize(m);
   for(long long i = old; i < m; i++){

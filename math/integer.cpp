@@ -13,19 +13,21 @@
 //   ※ gcd(a, b) と lcm(a, b) は標準ライブラリにある
 // 計算量: isqrt, ipow, ext_gcd は O(log)。chinese_remainder は O(N log)
 // ============================================================
+// 商と余りから求めるので途中であふれない（b = 0 と LLONG_MIN / -1 は対象外）
 long long floor_div(long long a, long long b) {
-  if(b < 0){
-    a = -a;
-    b = -b;
+  long long q = a / b, r = a % b;
+  if(r != 0 && ((r < 0) != (b < 0))){
+    q--;
   }
-  if(a >= 0){
-    return a / b;
-  }
-  return -((-a + b - 1) / b);
+  return q;
 }
 
 long long ceil_div(long long a, long long b) {
-  return -floor_div(-a, b);
+  long long q = a / b, r = a % b;
+  if(r != 0 && ((r < 0) == (b < 0))){
+    q++;
+  }
+  return q;
 }
 
 long long isqrt(long long n) {

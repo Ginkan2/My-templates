@@ -11,13 +11,15 @@
 // 使い方（実数）:
 //   double x = binary_search_real(0.0, 100.0, [&](double x) { return x * x <= 2.0; });
 // 計算量: 整数は O(log(範囲))、実数は 100 回の繰り返し
+// 注意: 整数版は std::midpoint を使うので C++20 以降が必要（AtCoder の C++23 なら使える）
 // メモ（ソート済みの vector a での個数）:
 //   lower_bound(a.begin(), a.end(), x) - a.begin()   // x 未満の個数
 //   upper_bound(a.begin(), a.end(), x) - a.begin()   // x 以下の個数
 // ============================================================
+// midpoint(ok, ng) は ok と ng の真ん中（ok 側に丸める。範囲が広くてもあふれない）
 template <class F> long long binary_search_int(long long ok, long long ng, F check) {
-  while(abs(ok - ng) > 1){
-    long long mid = ok + (ng - ok) / 2;
+  while(midpoint(ok, ng) != ok){
+    long long mid = midpoint(ok, ng);
     if(check(mid)){
       ok = mid;
     }
